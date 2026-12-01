@@ -361,7 +361,9 @@ hr {
 
   <h2>Forever grateful for you. ❤️</h2>
 
-  <button onclick="sendWhatsApp()">SEND MY ANSWERS TO DANNYSAN 💌</button>
+  <button type="button" onclick="sendanswers()">
+    SEND MY ANSWERS TO DANNYSAN 💌
+  </button>
 
   <p class="small">
     Your date proposal is ready to share.
@@ -457,7 +459,7 @@ function showResult() {
     ["👗 Outfit", value("outfit")],
     ["🎁 Gift", value("gift")],
     ["💕 Activity", value("activity")],
-    ["🎵 music", value("music") || "Your choice"],
+    ["🎵 Transport", value("Transport") || "To be decided"],
     ["💌 Message", value("message") || "Just happy to be with you"]
   ];
 
@@ -505,7 +507,7 @@ Drink: ${value("drink")}
 Outfit: ${value("outfit")}
 Gift: ${value("gift")}
 Activity: ${value("activity")}
-Music: ${value("music") || "Her choice"}
+Transport: ${value("Transport") || "To be decided"}
 Message: ${value("message") || "Happy to be together!"}
 
 OUR DATE IS CONFIRMED! ❤️`;
@@ -513,7 +515,7 @@ OUR DATE IS CONFIRMED! ❤️`;
   const url = "https://wa.me/" + YOUR_WHATSAPP +
     "?text=" + encodeURIComponent(message);
 
-  window.open(url, "_blank");
+  window.location.href=url;
 }
 </script>
 
