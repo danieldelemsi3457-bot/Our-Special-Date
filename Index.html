@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Wacky | From Dannysan ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at top, #493719, transparent 45%),
+    linear-gradient(145deg, #080808, #17130d, #050505);
+  color: #f9edcf;
+  font-family: Georgia, serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 470px;
+  padding: 30px 23px;
+  border: 1px solid #b99449;
+  border-radius: 20px;
+  background: rgba(15,15,15,.96);
+  box-shadow: 0 0 35px #b9944925;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.gold {
+  color: #e4bd70;
+}
+
+.crown {
+  font-size: 40px;
+}
+
+h1 {
+  color: #e4bd70;
+  font-size: 29px;
+  line-height: 1.3;
+}
+
+h2 {
+  color: #e4bd70;
+  font-size: 23px;
+}
+
+p {
+  line-height: 1.8;
+  color: #d7cbb4;
+}
+
+.small {
+  font-size: 12px;
+  color: #a99a7b;
+}
+
+button {
+  padding: 13px 22px;
+  margin: 8px 4px;
+  border: 1px solid #e4bd70;
+  border-radius: 30px;
+  background: linear-gradient(120deg,#b38b43,#f3d99b);
+  color: #17120a;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: scale(1.04);
+}
+
+.secondary {
+  background: transparent;
+  color: #e4bd70;
+}
+
+#noBtn {
+  background: #27231c;
+  color: #e4bd70;
+  position: relative;
+}
+
+.step {
+  display: none;
+}
+
+.step.active {
+  display: block;
+  animation: appear .5s ease;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(12px)}
+  to {opacity:1; transform:translateY(0)}
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0 15px;
+  border: 1px solid #806a3e;
+  border-radius: 10px;
+  background: #211e18;
+  color: #f9edcf;
+  font-size: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 1px solid #e4bd70;
+}
+
+label {
+  display: block;
+  text-align: left;
+  color: #e4bd70;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.progress {
+  height: 4px;
+  background: #383024;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+#bar {
+  height: 4px;
+  width: 0%;
+  background: #e4bd70;
+  transition: .4s;
+  border-radius: 10px;
+}
+
+.summary {
+  background: #211e18;
+  border: 1px solid #806a3e;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: left;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.heart {
+  color: #e4bd70;
+  font-size: 32px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #806a3e;
+  margin: 20px 0;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 11px;
+  color: #8e7952;
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<div class="crown">♛</div>
+<p class="small gold">A SPECIAL INVITATION FROM DANNYSAN</p>
+
+<div class="progress">
+  <div id="bar"></div>
+</div>
+
+<!-- 1. WELCOME -->
+<section class="step active" id="s1">
+  <div class="heart">♥</div>
+  <h1>Hey, Wacckky!</h1>
+
+  <p>
+    I have something special planned...
+    <br><br>
+    A little time pamoja, beautiful memories
+    and a moment just for us mwanetu.
+  </p>
+
+  <h2>Etti! Will you go on a date with me? ❤️</h2>
+
+  <button onclick="go(2)">YES, MY LOVE ♥</button>
+  <button id="noBtn" class="secondary"
+    onmouseenter="escapeNo()"
+    ontouchstart="escapeNo()"
+    onclick="escapeNo()">NO 😏</button>
+
+  <p class="small">Choose wisely, kipenz. 😂</p>
+</section>
+
+<!-- 2. DATE -->
+<section class="step" id="s2">
+  <h1>01. Choose Our Day</h1>
+  <p>When can I steal some beautiful moments na wewe?</p>
+
+  <label>Our special date</label>
+  <input type="date" id="date">
+
+  <label>Preferred time</label>
+  <select id="time">
+    <option value="">Select a time</option>
+    <option>Morning</option>
+    <option>Afternoon</option>
+    <option>Evening</option>
+    <option>Usiku kama wachawi</option>
+  </select>
+
+  <button onclick="go(3)">NEXT →</button>
+</section>
+
+<!-- 3. LOCATION -->
+<section class="step" id="s3">
+  <h1>02. Where Shall We Meet?</h1>
+  <p>Choose the hali ya hewa you would love.</p>
+
+  <label>Our destination</label>
+  <select id="place">
+    <option value="">Choose a place</option>
+    <option>Normal Restaurant 🍽️</option>
+    <option>Beach at Sunset 🌅</option>
+    <option>Beautiful Garden 🌹</option>
+    <option>Movie Date maybe 🎬</option>
+    <option>Any Somewhere Special ❤️</option>
+  </select>
+
+  <label>Specific place (optional)</label>
+  <input id="customPlace" placeholder="Any place u think?">
+
+  <button onclick="go(4)">NEXT →</button>
+</section>
+
+<!-- 4. DINNER -->
+<section class="step" id="s4">
+  <h1>03. A Taste of Love</h1>
+  <p>Let's make sure you kufurahia chakula.</p>
+
+  <label>What would you love to eat?</label>
+  <select id="food">
+    <option value="">Choose your meal</option>
+    <option>Pizza 🍕</option>
+    <option>Chicken 🍗</option>
+    <option>Chips mayai 🍟</option>
+    <option>Normal food 🍝</option>
+    <option>Rice and Fish 🐟</option>
+    <option>Ice cream ❤️</option>
+  </select>
+
+  <label>And kinywaji to drink?</label>
+  <select id="drink">
+    <option value="">Choose a drink</option>
+    <option>Fresh Juice 🥤</option>
+    <option>Milkshake 🍓</option>
+    <option>U fresh</option>
+    <option>Maji ya kandoro 💧</option>
+  </select>
+
+  <button onclick="go(5)">NEXT →</button>
+</section>
+
+<!-- 5. ROMANCE -->
+<section class="step" id="s5">
+  <h1>04. Little Romantic Details</h1>
+  <p>Help me make this moment unforgettable kipenzi.</p>
+
+  <label>What should we wear?</label>
+  <select id="outfit">
+    <option>Elegant and classy ✨</option>
+    <option>Matching outfits ❤️</option>
+    <option>Casual and comfortable</option>
+    <option>Simple and clear!</option>
+  </select>
+
+  <label>Flowers or chocolates?</label>
+  <select id="gift">
+    <option>Flowers 🌹</option>
+    <option>Chocolates 🍫</option>
+    <option>Both! 😍</option>
+    <option>Ukiwepo wewe inatosha ❤️</option>
+  </select>
+
+  <label>What should we do together?</label>
+  <select id="activity">
+    <option>Take beautiful pictures 📸</option>
+    <option>Tushangaane tu 💕</option>
+    <option>Dance together 💃</option>
+    <option>Enjoy each other's company 🥰</option>
+  </select>
+
+  <label>Which means of transport u prefer?</label>
+  <input id="transport" placeholder="Your favourite usafiri or kutembea">
+
+  <label>One thing you want to tell me?</label>
+  <textarea id="message" rows="3"
+    placeholder="Nakuckiliza speak to me, my love..."></textarea>
+
+  <button onclick="go(6)">SEE OUR PLAN ♥</button>
+</section>
+
+<!-- 6. SUMMARY -->
+<section class="step" id="s6">
+  <h1>Our Special Date</h1>
+  <p>A simple plan made by two hearts. ❤️</p>
+
+  <div class="summary" id="result"></div>
+
+  <hr>
+
+  <p>
+    Wacky, I don't need a perfect day.
+    I just want a beautiful day with you, And am all urs.
+    <br><br>
+    Love, Dannysan. ♥
+  </p>
+
+  <button onclick="confirmDate()">CONFIRM OUR DATE ♥</button>
+  <button class="secondary" onclick="go(5)">EDIT MY CHOICES</button>
+</section>
+
+<!-- 7. SUCCESS -->
+<section class="step" id="s7">
+  <div class="heart">♥</div>
+  <h1>IT'S A SIMPLE DATE, WACKY!</h1>
+
+  <p>
+    You've just made my heart smile.
+    <br><br>
+    I can't wait to see you, hold your hand
+    and create beautiful memories kati yako mm na wewe.
+    <br><br>
+    Until then, keep that beautiful smile mwaya.
+  </p>
+
+  <h2>Forever grateful for you. ❤️</h2>
+
+  <button onclick="sendWhatsApp()">SEND MY ANSWERS TO DANNYSAN 💌</button>
+
+  <p class="small">
+    Your date proposal is ready to share.
+  </p>
+</section>
+
+<div class="footer">MADE WITH LOVE ♥ BY DANNYSAN</div>
+
+</main>
+
+<script>
+let current = 1;
+
+// IMPORTANT: Replace with Dannysan's WhatsApp number.
+// Use country code, without + or spaces.
+const YOUR_WHATSAPP = "255797947074";
+
+// Set the earliest selectable date to today.
+const dateInput = document.getElementById("date");
+const today = new Date();
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+function go(number) {
+
+  if (current === 2) {
+    if (!dateInput.value || !value("time")) {
+      alert("Please choose your date and time ❤️");
+      return;
+    }
+    if (dateInput.value < localToday) {
+      alert("Please select a future date ❤️");
+      return;
+    }
+  }
+
+  if (current === 3 && !value("place")) {
+    alert("Please choose our destination ❤️");
+    return;
+  }
+
+  if (current === 4 && (!value("food") || !value("drink"))) {
+    alert("Please choose your food and drink ❤️");
+    return;
+  }
+
+  document.getElementById("s" + current).classList.remove("active");
+  current = number;
+  document.getElementById("s" + current).classList.add("active");
+
+  document.getElementById("bar").style.width =
+    ((number - 1) / 6 * 100) + "%";
+
+  if (number === 6) showResult();
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function value(id) {
+  return document.getElementById(id).value;
+}
+
+function escapeNo() {
+  const btn = document.getElementById("noBtn");
+
+  const maxX = Math.max(0, window.innerWidth - btn.offsetWidth - 20);
+  const maxY = Math.max(0, window.innerHeight - btn.offsetHeight - 20);
+
+  btn.style.position = "fixed";
+  btn.style.zIndex = "10";
+  btn.style.left = (10 + Math.random() * maxX) + "px";
+  btn.style.top = (10 + Math.random() * maxY) + "px";
+}
+
+function showResult() {
+
+  const date = new Date(value("date") + "T12:00:00")
+    .toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+
+  const details = [
+    ["📅 Date", date],
+    ["🕒 Time", value("time")],
+    ["📍 Location", value("customPlace") || value("place")],
+    ["🍽️ Food", value("food")],
+    ["🥤 Drink", value("drink")],
+    ["👗 Outfit", value("outfit")],
+    ["🎁 Gift", value("gift")],
+    ["💕 Activity", value("activity")],
+    ["🎵 music", value("music") || "Your choice"],
+    ["💌 Message", value("message") || "Just happy to be with you"]
+  ];
+
+  const result = document.getElementById("result");
+  result.replaceChildren();
+
+  details.forEach(([label, answer]) => {
+    const line = document.createElement("p");
+    line.style.margin = "5px 0";
+    const strong = document.createElement("strong");
+    strong.textContent = label + ":";
+    line.append(strong, document.createTextNode(answer));
+    result.appendChild(line);
+  });
+}
+
+function confirmDate() {
+  document.getElementById("s6").classList.remove("active");
+  document.getElementById("s7").classList.add("active");
+  document.getElementById("bar").style.width = "100%";
+  current = 7;
+}
+
+function sendWhatsApp() {
+
+  if (!/^255\d{9}$/.test(YOUR_WHATSAPP)) {
+    alert("First enter Dannysan's correct WhatsApp number in the code.");
+    return;
+  }
+
+  const date = new Date(value("date") + "T12:00:00")
+    .toLocaleDateString("en-GB");
+
+  const message =
+`❤️ OUR SPECIAL DATE ❤️
+
+From: Wacky
+To: Dannysan
+
+Date: ${date}
+Time: ${value("time")}
+Location: ${value("customPlace") || value("place")}
+Food: ${value("food")}
+Drink: ${value("drink")}
+Outfit: ${value("outfit")}
+Gift: ${value("gift")}
+Activity: ${value("activity")}
+Music: ${value("music") || "Her choice"}
+Message: ${value("message") || "Happy to be together!"}
+
+OUR DATE IS CONFIRMED! ❤️`;
+
+  const url = "https://wa.me/" + YOUR_WHATSAPP +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
