@@ -361,7 +361,7 @@ hr {
 
   <h2>Forever grateful for you. ❤️</h2>
 
-  <button type="button" onclick="sendanswers()">
+  <button type="button" onclick="sendAnswers()">
     SEND MY ANSWERS TO DANNYSAN 💌
   </button>
 
@@ -512,8 +512,12 @@ Message: ${value("message") || "Happy to be together!"}
 
 OUR DATE IS CONFIRMED! ❤️`;
 
-  const url = "https://wa.me/" + YOUR_WHATSAPP +
-    "?text=" + encodeURIComponent(message);
+  function sendAnswers(){
+    alert("SEND BUTTON IS WORKING!");
+     const message="Hello Dannysan! WACKY has submitted her data preferences";
+    
+  const url = "https://wa.me/255797947074?text=" 
+     + encodeURIComponent(message);
 
   window.location.href=url;
 }
